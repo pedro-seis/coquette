@@ -1,0 +1,11 @@
+{
+  "name": "Coquette",
+  "description": "Soft pink bows, pearls and hearts. 5 color schemes (4 light, 1 dark), in-app scheme switcher, optional decorations and heart cursor.",
+  "preview": "preview.png",
+  "readme": "README.md",
+  "usercss": "user.css",
+  "schemes": "color.ini",
+  "include": ["https://pedro-seis.github.io/coquette/theme.js"],
+  "authors": [{ "name": "pedro-seis", "url": "https://github.com/pedro-seis" }],
+  "tags": ["light", "dark", "pink", "pastel", "cute", "coquette"]
+}

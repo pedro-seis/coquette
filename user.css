@@ -1,0 +1,344 @@
+/* ==========================================================
+   Coquette — soft pink bows, pearls & hearts for Spotify
+   A Spicetify theme. Every color derives from the active scheme
+   (color.ini / avatar menu), so switching schemes recolors it all.
+   Decorations (bows, pearls, heart pattern) can be switched off in
+   the avatar menu (or delete the "Decorations" blocks below).
+   Fonts: Quicksand (body) + Playfair Display (titles). For Spotify's
+   default fonts, delete the @import line and the Typography block.
+   ========================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap");
+
+/* ---------- Tokens ---------- */
+:root {
+  --cq:          var(--spice-button, #de5f86);
+  --cq-light:    var(--spice-button-active, #f27a9e);
+  --cq-strong:   color-mix(in srgb, var(--cq) 80%, var(--spice-text, #4a2331));  /* accent text */
+  --cq-press:    color-mix(in srgb, var(--cq) 78%, #000);
+  --cq-wash:     color-mix(in srgb, var(--cq) 14%, var(--spice-main, #fff6f8));  /* soft tinted surface */
+  --cq-select:   color-mix(in srgb, var(--cq) 22%, var(--spice-main, #fff6f8));  /* selected */
+  --cq-pressed:  color-mix(in srgb, var(--cq) 32%, var(--spice-main, #fff6f8));
+  --cq-soft:     color-mix(in srgb, var(--cq) 12%, transparent);
+  --cq-line:     color-mix(in srgb, var(--cq) 30%, transparent);
+  --cq-glow:     color-mix(in srgb, var(--cq) 30%, transparent);
+  --cq-on:       #ffffff;                                   /* icon/text on top of the accent */
+  --cq-grad-end: var(--cq-light);
+  --cq-font-body:    "Quicksand", var(--encore-body-font-stack, "Circular Std"), system-ui, sans-serif;
+  --cq-font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --cq-bow:     url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2034%22%3E%3Cpath%20d%3D%22M22%2016C16%204%204%203%203%2010C2%2017%2012%2025%2022%2017ZM26%2016C32%204%2044%203%2045%2010C46%2017%2036%2025%2026%2017ZM22%2019L14%2031L19.5%2029L22%2032L25%2020ZM26%2019L34%2031L28.5%2029L26%2032L23%2020Z%22%2F%3E%3Cellipse%20cx%3D%2224%22%20cy%3D%2216.5%22%20rx%3D%224%22%20ry%3D%224.5%22%2F%3E%3C%2Fsvg%3E");
+  --cq-heart:   url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%2021.6C5%2016%202%2012.5%202%208.6C2%205.4%204.4%203%207.4%203C9.3%203%2011%204%2012%205.6C13%204%2014.7%203%2016.6%203C19.6%203%2022%205.4%2022%208.6C22%2012.5%2019%2016%2012%2021.6Z%22%2F%3E%3C%2Fsvg%3E");
+  --cq-pattern: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27140%27%20height%3D%27140%27%20viewBox%3D%270%200%20140%20140%27%3E%3Cg%20fill%3D%27%23F27A9E%27%20fill-opacity%3D%270.11%27%3E%3Cpath%20transform%3D%27translate%2816%2018%29%20scale%280.7%29%27%20d%3D%27M12%2021.6C5%2016%202%2012.5%202%208.6C2%205.4%204.4%203%207.4%203C9.3%203%2011%204%2012%205.6C13%204%2014.7%203%2016.6%203C19.6%203%2022%205.4%2022%208.6C22%2012.5%2019%2016%2012%2021.6Z%27%2F%3E%3Cpath%20transform%3D%27translate%2888%2084%29%20scale%280.55%29%27%20d%3D%27M12%2021.6C5%2016%202%2012.5%202%208.6C2%205.4%204.4%203%207.4%203C9.3%203%2011%204%2012%205.6C13%204%2014.7%203%2016.6%203C19.6%203%2022%205.4%2022%208.6C22%2012.5%2019%2016%2012%2021.6Z%27%2F%3E%3Cg%20transform%3D%27translate%2884%2012%29%20scale%280.55%29%27%3E%3Cpath%20d%3D%27M22%2016C16%204%204%203%203%2010C2%2017%2012%2025%2022%2017ZM26%2016C32%204%2044%203%2045%2010C46%2017%2036%2025%2026%2017ZM22%2019L14%2031L19.5%2029L22%2032L25%2020ZM26%2019L34%2031L28.5%2029L26%2032L23%2020Z%27%2F%3E%3Cellipse%20cx%3D%2724%27%20cy%3D%2716.5%27%20rx%3D%274%27%20ry%3D%274.5%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate%2812%2088%29%20scale%280.45%29%27%3E%3Cpath%20d%3D%27M22%2016C16%204%204%203%203%2010C2%2017%2012%2025%2022%2017ZM26%2016C32%204%2044%203%2045%2010C46%2017%2036%2025%2026%2017ZM22%2019L14%2031L19.5%2029L22%2032L25%2020ZM26%2019L34%2031L28.5%2029L26%2032L23%2020Z%27%2F%3E%3Cellipse%20cx%3D%2724%27%20cy%3D%2716.5%27%20rx%3D%274%27%20ry%3D%274.5%27%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2756%27%20cy%3D%2762%27%20r%3D%271.8%27%2F%3E%3Ccircle%20cx%3D%27124%27%20cy%3D%2752%27%20r%3D%271.6%27%2F%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%27122%27%20r%3D%271.6%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+}
+/* Modern engines: the icon on top of the accent turns dark when the accent is light. */
+@supports (color: oklch(from red l c h)) {
+  :root { --cq-on: oklch(from var(--cq) clamp(0, (0.72 - l) * 1000, 1) 0 h); }
+}
+
+/* ---------- Typography ---------- */
+body, .encore-dark-theme { font-family: var(--cq-font-body); }
+:is(h1, h2, h3), :is(h1, h2, h3) * {
+  font-family: var(--cq-font-display) !important;
+  letter-spacing: 0.01em;
+}
+
+/* ---------- Surfaces ---------- */
+html, body, .Root, .Root__top-container { background: var(--spice-main) !important; }
+.Root__nav-bar, .main-navBar-navBar, .main-yourLibraryX-libraryContainer,
+.Root__right-sidebar { background: var(--spice-sidebar) !important; }
+.Root__now-playing-bar, .main-nowPlayingBar-container { background: var(--spice-player) !important; }
+.main-topBar-container { background: var(--spice-main) !important; }
+
+/* Main view: soft heart/bow wallpaper + a blush wash at the top of every page */
+.main-view-container {
+  background-color: var(--spice-main) !important;
+  background-image: var(--cq-pattern) !important;
+  background-size: 140px 140px;
+}
+.main-view-container__scroll-node-child {
+  background: linear-gradient(180deg, var(--cq-wash) 0, transparent 320px) no-repeat !important;
+}
+html[data-cq-plain] .main-view-container { background-image: none !important; }
+
+/* Cover-colored header / action-bar layers -> flat (Spotify paints them inline) */
+.main-entityHeader-background,
+.main-entityHeader-backgroundColor,
+.main-entityHeader-overlay,
+.main-actionBarBackground-background,
+.playlist-playlist-actionBarBackground-background,
+.x-actionBarBackground-background,
+.x-entityHeader-overlay,
+.under-main-view,
+.main-home-homeHeader,
+.main-home-content::before {
+  background: none !important;
+  --bgColor: transparent !important;
+}
+.main-view-container div:empty[style*="background-color"],
+.main-view-container div:empty[style*="background-image"] { background: none !important; }
+
+/* Sticky top bar (play + title while scrolling a playlist) */
+.main-topBar-background,
+.main-topBar-overlay {
+  background: var(--spice-main) !important;
+  border-bottom: 1px dashed var(--cq-line);
+}
+
+/* Rounded, lace-stitched frame around the main panel */
+.Root__main-view {
+  background: var(--spice-main) !important;
+  border: 1px solid var(--cq-line);
+  border-radius: 20px;
+}
+
+/* ---------- Sidebar ---------- */
+.main-navBar-navBar,
+.main-yourLibraryX-libraryContainer { border-right: 1px dashed var(--cq-line); }
+.main-yourLibraryX-listItem:hover,
+.main-rootlist-rootlistItem:hover { background: var(--cq-soft) !important; }
+.main-navBar-navBarLink:hover,
+.main-navBar-navBarLink.active,
+.main-navBar-navBarLinkActive { color: var(--cq-strong) !important; }
+
+/* ---------- Cards ---------- */
+.main-card-card {
+  position: relative;
+  background: var(--spice-card) !important;
+  border: 1px dashed var(--cq-line);
+  border-radius: 16px;
+  transition: background-color .25s, border-color .25s, box-shadow .25s, transform .25s;
+}
+.main-card-card:hover {
+  background: var(--spice-highlight) !important;
+  border-color: var(--cq);
+  box-shadow: 0 8px 24px var(--cq-glow);
+  transform: translateY(-2px);
+}
+
+/* ---------- Play button ----------
+   Not painted here: Spotify draws its color on an inner <span>, and its
+   color comes from the .encore-bright-accent-set tokens (see below). */
+[data-testid="play-button"]:hover { filter: brightness(1.06); }
+
+/* ---------- Progress & volume bars ---------- */
+.x-progressBar-fillColor,
+.progress-bar__fg {
+  background: linear-gradient(90deg, var(--cq), var(--cq-grad-end)) !important;
+  border-radius: 999px;
+}
+.progress-bar:hover .x-progressBar-fillColor,
+.progress-bar:hover .progress-bar__fg,
+.x-progressBar-sliderArea:hover .x-progressBar-fillColor {
+  background: linear-gradient(90deg, var(--cq-light), var(--cq)) !important;
+}
+.progress-bar { --fg-color: var(--cq); }
+
+/* ---------- Active toggles (shuffle, repeat, like) ---------- */
+.main-shuffleButton-button.main-shuffleButton-enabled,
+.main-repeatButton-button.main-repeatButton-enabled,
+.control-button--active,
+.control-button-heart[aria-checked="true"] { color: var(--cq) !important; }
+.main-shuffleButton-button.main-shuffleButton-enabled::after,
+.main-repeatButton-button.main-repeatButton-enabled::after,
+.control-button--active-dot::after { background-color: var(--cq) !important; }
+
+/* ---------- Track lists ---------- */
+.main-trackList-trackListRow:hover { background: var(--cq-soft) !important; }
+.main-trackList-rowTitle.main-trackList-active,
+.main-trackList-active .main-trackList-rowTitle { color: var(--cq-strong) !important; }
+.main-trackList-trackListRow:has(.main-trackList-active) {
+  box-shadow: inset 3px 0 0 var(--cq);
+  background: var(--cq-soft);
+}
+
+/* ---------- Search & inputs ---------- */
+input[data-testid="search-input"],
+.x-searchInput-searchInputInput {
+  background: var(--spice-card) !important;
+  border: 1px solid var(--cq-line) !important;
+  border-radius: 999px !important;
+}
+input[data-testid="search-input"]:focus,
+.x-searchInput-searchInputInput:focus {
+  border-color: var(--cq) !important;
+  box-shadow: 0 0 0 3px var(--cq-glow);
+}
+.x-filterBox-filterInput:focus-within { border-color: var(--cq) !important; }
+
+/* ---------- Chips ---------- */
+[data-encore-id="chip"][aria-checked="true"] {
+  background: var(--cq) !important;
+  color: var(--cq-on, #fff) !important;
+}
+
+/* ---------- Menus & modals ---------- */
+.main-contextMenu-menu,
+.main-contextMenu-menuItem,
+.GenericModal > div,
+.main-rightClickMenu-menu {
+  background: var(--spice-card) !important;
+  border: 1px dashed var(--cq-line);
+  border-radius: 14px;
+}
+.main-contextMenu-menuItemButton:hover,
+.main-contextMenu-menuItemButton:focus { background: var(--cq-soft) !important; }
+
+/* ---------- Now-playing cover: polaroid-style frame ---------- */
+[data-testid="now-playing-widget"] img,
+.main-nowPlayingWidget-coverArt img {
+  border-radius: 12px;
+  box-shadow: 0 0 0 2px var(--spice-card), 0 0 0 3px var(--cq-line), 0 6px 18px var(--cq-glow);
+}
+
+/* ---------- Scrollbar, selection, links ---------- */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--spice-main); }
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--cq) 45%, var(--spice-main));
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--cq); }
+::selection { background: var(--cq); color: var(--cq-on, #fff); }
+a:hover { color: var(--cq-strong); }
+
+/* ==========================================================
+   Spotify green -> scheme accent (normal / hover / pressed)
+   .encore-bright-accent-set carries literal greens. We override its
+   TOKENS, not the background, so icon wrappers never get a colored box.
+   ========================================================== */
+.encore-bright-accent-set {
+  --background-base:      var(--cq);
+  --background-highlight: var(--cq-light);   /* hover */
+  --background-press:     var(--cq-press);   /* pressed */
+  --text-base:            var(--cq-on, #fff);
+  --essential-base:       var(--cq-on, #fff);
+}
+.encore-dark-theme, :root {
+  --essential-bright-accent: var(--cq);
+  --text-bright-accent:      var(--cq-strong);
+  --background-tinted-base:      var(--spice-highlight);
+  --background-tinted-highlight: var(--spice-highlight-elevated);
+  --background-tinted-press:     var(--cq-pressed);
+}
+/* every color set redefines the accent tokens, so override them in all of them */
+[class*="encore-"][class*="-set"] {
+  --essential-bright-accent: var(--cq);
+  --text-bright-accent:      var(--cq-strong);
+}
+/* Buttons/text over cover art or headers: follow the scheme's ink color and use
+   a soft translucent pill (readable on both light and dark schemes). */
+.encore-over-media-set {
+  --background-base:      color-mix(in srgb, var(--spice-text) 8%, transparent);
+  --background-highlight: color-mix(in srgb, var(--spice-text) 14%, transparent);
+  --background-press:     color-mix(in srgb, var(--spice-text) 5%, transparent);
+  --text-base:            var(--spice-text);
+  --text-subdued:         var(--spice-subtext);
+}
+
+/* Selected / pressed */
+.main-yourLibraryX-listItem[aria-selected="true"],
+.main-trackList-selected,
+.main-trackList-trackListRow[aria-selected="true"],
+.main-navBar-navBarLinkActive { background: var(--cq-select) !important; }
+.main-yourLibraryX-listItem:active,
+.main-trackList-trackListRow:active,
+.main-card-card:active { background: var(--cq-pressed) !important; }
+
+/* ---------- Verified badge & leftover greens ---------- */
+.artist-artistVerifiedBadge-badge svg,
+.artist-artistVerifiedBadge-badge svg path,
+svg[data-cq-verified],
+svg[data-cq-verified] path,
+svg[data-cq-verified] circle { fill: var(--cq) !important; }
+.artist-artistVerifiedBadge-badge svg path:last-of-type:not(:only-of-type),
+svg[data-cq-verified] path:last-of-type:not(:only-of-type) { fill: var(--cq-on, #fff) !important; }
+svg [fill="#1ed760" i], svg[fill="#1ed760" i],
+svg [fill="#1db954" i], svg[fill="#1db954" i],
+svg [fill="#3be477" i], svg[fill="#3be477" i] { fill: var(--cq) !important; }
+svg [stroke="#1ed760" i], svg[stroke="#1ed760" i],
+svg [stroke="#1db954" i], svg[stroke="#1db954" i] { stroke: var(--cq) !important; }
+
+/* ==========================================================
+   Full-screen lyrics (Spotify sets these variables inline)
+   ========================================================== */
+[style*="--lyrics-color-background"] {
+  --lyrics-color-background: var(--cq-wash) !important;
+  --lyrics-color-active:     var(--cq-strong) !important;
+  --lyrics-color-inactive:   color-mix(in srgb, var(--spice-text) 40%, var(--spice-main)) !important;
+  --lyrics-color-passed:     color-mix(in srgb, var(--spice-text) 28%, var(--spice-main)) !important;
+  --lyrics-color-messaging:  var(--cq) !important;
+}
+
+/* ==========================================================
+   "Lyrics preview" card (Now Playing panel) — tagged by theme.js
+   ========================================================== */
+[data-cq-lyrics] {
+  background: var(--cq-select) !important;
+  border: 1px dashed var(--cq-line);
+  --lyrics-color-background: var(--cq-select) !important;
+  --lyrics-color-active:     var(--cq-strong) !important;
+  --lyrics-color-inactive:   color-mix(in srgb, var(--spice-text) 40%, var(--cq-select)) !important;
+  --lyrics-color-passed:     color-mix(in srgb, var(--spice-text) 40%, var(--cq-select)) !important;
+}
+[data-cq-lyrics] * { color: var(--spice-text) !important; }
+[data-cq-lyrics] [data-cq-title] { color: var(--cq-strong) !important; }
+[data-cq-lyrics] [style*="gradient"] {
+  background-image: linear-gradient(to bottom, transparent, var(--cq-select)) !important;
+}
+/* buttons inside the card ("Show more"): native light fill, fixed dark text */
+[data-cq-lyrics] button,
+[data-cq-lyrics] button * { color: #3a1a26 !important; }
+
+/* ==========================================================
+   Decorations (switch off: avatar menu > Coquette > Decorations)
+   ========================================================== */
+/* Pearl string along the top of the player bar */
+.Root__now-playing-bar { position: relative; }
+.Root__now-playing-bar::before {
+  content: "";
+  position: absolute; left: 0; right: 0; top: 0; height: 8px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 50%,
+      #ffffff 0 24%,
+      color-mix(in srgb, var(--cq) 55%, #ffffff) 27% 42%,
+      transparent 46%)
+    0 0 / 14px 8px repeat-x;
+}
+
+/* Hair bow pinned on the now-playing cover */
+[data-testid="now-playing-widget"] { position: relative; }
+[data-testid="now-playing-widget"]::before {
+  content: "";
+  position: absolute; left: -8px; top: -8px;
+  width: 34px; height: 24px;
+  background: var(--cq);
+  -webkit-mask: var(--cq-bow) center / contain no-repeat;
+          mask: var(--cq-bow) center / contain no-repeat;
+  transform: rotate(-16deg);
+  pointer-events: none; z-index: 3;
+}
+
+/* A little bow appears on a card when you hover it */
+.main-card-card::after {
+  content: "";
+  position: absolute; top: -9px; left: -7px;
+  width: 30px; height: 21px;
+  background: var(--cq);
+  -webkit-mask: var(--cq-bow) center / contain no-repeat;
+          mask: var(--cq-bow) center / contain no-repeat;
+  opacity: 0;
+  transform: rotate(-14deg) scale(0.7);
+  transition: opacity .25s, transform .25s;
+  pointer-events: none;
+}
+.main-card-card:hover::after { opacity: 1; transform: rotate(-14deg) scale(1); }
+
+html[data-cq-plain] .Root__now-playing-bar::before,
+html[data-cq-plain] [data-testid="now-playing-widget"]::before,
+html[data-cq-plain] .main-card-card::after { display: none; }
+
+/* Heart cursor (optional: avatar menu > Coquette > Heart cursor) */
+html[data-cq-cursor] * { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2728%27%20height%3D%2728%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M12%2021.6C5%2016%202%2012.5%202%208.6C2%205.4%204.4%203%207.4%203C9.3%203%2011%204%2012%205.6C13%204%2014.7%203%2016.6%203C19.6%203%2022%205.4%2022%208.6C22%2012.5%2019%2016%2012%2021.6Z%27%20fill%3D%27%23DE5F86%27%20stroke%3D%27white%27%20stroke-width%3D%271.6%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E") 14 14, auto !important; }
+html[data-cq-cursor] :is(a, button, [role="button"], [role="link"], input[type="range"]) {
+  cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2728%27%20height%3D%2728%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M12%2021.6C5%2016%202%2012.5%202%208.6C2%205.4%204.4%203%207.4%203C9.3%203%2011%204%2012%205.6C13%204%2014.7%203%2016.6%203C19.6%203%2022%205.4%2022%208.6C22%2012.5%2019%2016%2012%2021.6Z%27%20fill%3D%27%23DE5F86%27%20stroke%3D%27white%27%20stroke-width%3D%271.6%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E") 14 14, pointer !important;
+}
