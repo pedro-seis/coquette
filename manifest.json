@@ -1,11 +1,17 @@
+$json = @'
 {
   "name": "Coquette Pink",
-  "description": "Soft pink bows, pearls and hearts. 5 color schemes (4 light, 1 dark), in-app scheme switcher, optional decorations and heart cursor.",
+  "description": "Soft pink bows, ribbons and hearts. 5 color schemes (4 light, 1 dark), in-app scheme switcher, optional decorations and heart cursor.",
   "preview": "preview.png",
   "readme": "README.md",
   "usercss": "user.css",
   "schemes": "color.ini",
   "include": ["https://pedro-seis.github.io/coquette/theme.js"],
   "authors": [{ "name": "pedro-seis", "url": "https://github.com/pedro-seis" }],
-  "tags": ["light", "dark", "pink", "pastel", "cute", "coquette"]
+  "tags": ["light", "dark", "pink", "pastel", "cute"]
 }
+'@
+[IO.File]::WriteAllText("$PWD\manifest.json", $json, (New-Object System.Text.UTF8Encoding $false))
+
+Select-String -Path manifest.json -Pattern '^(<<<<<<<|=======|>>>>>>>)'
+try { Get-Content manifest.json -Raw -ErrorAction Stop | ConvertFrom-Json | Out-Null; "valid JSON" } catch { "INVALID JSON" }

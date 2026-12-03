@@ -1,7 +1,7 @@
 // Coquette — theme.js
 // - In-app menu (avatar menu > Coquette): color schemes, decorations, heart cursor
 // - Tags elements Spotify gives no stable hook for (lyrics preview card,
-//   verified badge) so user.css can paint them.
+//   verified badge, sticky filter bar) so user.css can paint them.
 (function coquette() {
   "use strict";
 
@@ -247,6 +247,27 @@
     });
   }
 
+  /* Sticky filter bar (chips) inside the main view: tag the first ancestor that has a fill. */
+  const hasFill = (bg) => {
+    if (!bg || bg === "transparent") return false;
+    const m = bg.match(/\/\s*([\d.]+)\s*\)/) || bg.match(/rgba\([^)]*,\s*([\d.]+)\)/);
+    return m ? parseFloat(m[1]) > 0.05 : true;
+  };
+  function tagStickyBars() {
+    document.querySelectorAll('[data-encore-id="chip"]').forEach((chip) => {
+      if (!chip.closest('main, [role="main"], #main-view, .Root__main-view, .main-view-container')) return;
+      let el = chip.parentElement;
+      for (let i = 0; i < 6 && el && el !== document.body; i++) {
+        if (el.hasAttribute("data-cq-sticky")) return;
+        if (el.getBoundingClientRect().height < 160 && hasFill(getComputedStyle(el).backgroundColor)) {
+          el.setAttribute("data-cq-sticky", "");
+          return;
+        }
+        el = el.parentElement;
+      }
+    });
+  }
+
   // throttled + idle: at most ~1 scan/second, skipped while the window is hidden
   let pending = false;
   let lastRun = 0;
@@ -255,6 +276,7 @@
     lastRun = Date.now();
     if (document.hidden) return;
     tagVerified();
+    tagStickyBars();
     if (!(lyricsCard && lyricsCard.isConnected)) paintLyricsCard();
   }
   function schedule() {

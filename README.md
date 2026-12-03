@@ -1,7 +1,7 @@
 # Coquette
 
 A soft, romantic Spicetify theme: blush pinks, cream, lilac and baby blue, with
-bows, pearls and hearts used sparingly. Five color schemes (four light, one dark),
+bows, ribbons and hearts used sparingly. Five color schemes (four light, one dark),
 an in-app scheme switcher, and decorations you can turn off.
 
 ## Install
@@ -44,7 +44,7 @@ Switch from the terminal (`spicetify config color_scheme lilac` then
 ## Avatar menu > Coquette
 - **Color schemes** — switch instantly; your choice is remembered. Until you pick
   one, the scheme from your config / Marketplace is used.
-- **Decorations (bows & hearts)** — pearl string on the player, bow on the cover,
+- **Decorations (bows & hearts)** — a ribbon line on the player, a bow on the cover,
   bows on hovered cards and a faint heart wallpaper. On by default.
 - **Heart cursor** — a little heart instead of the arrow. Off by default.
 

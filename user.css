@@ -1,8 +1,8 @@
 /* ==========================================================
-   Coquette — soft pink bows, pearls & hearts for Spotify
+   Coquette — soft pink bows, ribbons & hearts for Spotify
    A Spicetify theme. Every color derives from the active scheme
    (color.ini / avatar menu), so switching schemes recolors it all.
-   Decorations (bows, pearls, heart pattern) can be switched off in
+   Decorations (bows, ribbon line, heart pattern) can be switched off in
    the avatar menu (or delete the "Decorations" blocks below).
    Fonts: Quicksand (body) + Playfair Display (titles). For Spotify's
    default fonts, delete the @import line and the Typography block.
@@ -48,15 +48,13 @@ html, body, .Root, .Root__top-container { background: var(--spice-main) !importa
 .Root__now-playing-bar, .main-nowPlayingBar-container { background: var(--spice-player) !important; }
 .main-topBar-container { background: var(--spice-main) !important; }
 
-/* Main view: soft heart/bow wallpaper + a blush wash at the top of every page */
+/* Main view: soft heart/bow wallpaper */
 .main-view-container {
   background-color: var(--spice-main) !important;
   background-image: var(--cq-pattern) !important;
   background-size: 140px 140px;
 }
-.main-view-container__scroll-node-child {
-  background: linear-gradient(180deg, var(--cq-wash) 0, transparent 320px) no-repeat !important;
-}
+.main-view-container__scroll-node-child { background: transparent !important; }
 html[data-cq-plain] .main-view-container { background-image: none !important; }
 
 /* Cover-colored header / action-bar layers -> flat (Spotify paints them inline) */
@@ -165,9 +163,18 @@ input[data-testid="search-input"]:focus,
 .x-filterBox-filterInput:focus-within { border-color: var(--cq) !important; }
 
 /* ---------- Chips ---------- */
-[data-encore-id="chip"][aria-checked="true"] {
+[data-encore-id="chip"][aria-checked="true"],
+[data-encore-id="chip"][aria-pressed="true"],
+[data-encore-id="chip"][aria-selected="true"] {
   background: var(--cq) !important;
   color: var(--cq-on, #fff) !important;
+}
+/* Sticky filter bar on Home: Spotify paints it with a translucent dark overlay,
+   which turns grey on light schemes. Tagged by theme.js; class names are fallbacks. */
+[data-cq-sticky],
+.main-home-filterChipsSection {
+  background: color-mix(in srgb, var(--spice-main) 94%, transparent) !important;
+  backdrop-filter: blur(8px);
 }
 
 /* ---------- Menus & modals ---------- */
@@ -291,18 +298,19 @@ svg [stroke="#1db954" i], svg[stroke="#1db954" i] { stroke: var(--cq) !important
 /* ==========================================================
    Decorations (switch off: avatar menu > Coquette > Decorations)
    ========================================================== */
-/* Pearl string along the top of the player bar */
+/* Satin ribbon line along the top of the player bar (fades out at both ends) */
 .Root__now-playing-bar { position: relative; }
 .Root__now-playing-bar::before {
   content: "";
-  position: absolute; left: 0; right: 0; top: 0; height: 8px;
+  position: absolute; left: 0; right: 0; top: 0; height: 2px;
   pointer-events: none;
-  background:
-    radial-gradient(circle at 50% 50%,
-      #ffffff 0 24%,
-      color-mix(in srgb, var(--cq) 55%, #ffffff) 27% 42%,
-      transparent 46%)
-    0 0 / 14px 8px repeat-x;
+  background: linear-gradient(90deg,
+    transparent 0,
+    var(--cq-light) 18%,
+    var(--cq) 50%,
+    var(--cq-light) 82%,
+    transparent 100%);
+  opacity: .9;
 }
 
 /* Hair bow pinned on the now-playing cover */
