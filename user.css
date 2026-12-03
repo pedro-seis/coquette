@@ -67,6 +67,7 @@ html[data-cq-plain] .main-view-container { background-image: none !important; }
 .x-entityHeader-overlay,
 .under-main-view,
 .main-home-homeHeader,
+.main-home-content,
 .main-home-content::before {
   background: none !important;
   --bgColor: transparent !important;
@@ -169,13 +170,16 @@ input[data-testid="search-input"]:focus,
   background: var(--cq) !important;
   color: var(--cq-on, #fff) !important;
 }
-/* Sticky filter bar on Home: Spotify paints it with a translucent dark overlay,
-   which turns grey on light schemes. Tagged by theme.js; class names are fallbacks. */
+/* Sticky filter bar on Home: Spotify paints it with a dark overlay tinted by the
+   cover color, which looks grey/black on light schemes. Tagged by theme.js; class names are fallbacks. */
 [data-cq-sticky],
 .main-home-filterChipsSection {
   background: color-mix(in srgb, var(--spice-main) 94%, transparent) !important;
+  background-image: none !important;
   backdrop-filter: blur(8px);
 }
+[data-cq-sticky]::before,
+[data-cq-sticky]::after { background: none !important; }
 
 /* ---------- Menus & modals ---------- */
 .main-contextMenu-menu,

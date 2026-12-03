@@ -1,7 +1,7 @@
 # Coquette
 
 A soft, romantic Spicetify theme: blush pinks, cream, lilac and baby blue, with
-bows, ribbons and hearts used sparingly. Five color schemes (four light, one dark),
+bows, ribbons and hearts used sparingly. Five light color schemes,
 an in-app scheme switcher, and decorations you can turn off.
 
 ## Install
@@ -36,7 +36,7 @@ Then open Marketplace > Themes > Coquette > Install.
 | Cherry Cream     | `cherry`       | `#B5233D` | cream with cherry red     |
 | Baby Blue Ribbon | `ribbon`       | `#4F8FCB` | powder blue               |
 | Lilac Lace       | `lilac`        | `#9B72CF` | soft lavender             |
-| Midnight Rose    | `midnight`     | `#F28AAB` | dark burgundy, pink bows  |
+| Sage Garden      | `sage`         | `#5E8C61` | soft sage green           |
 
 Switch from the terminal (`spicetify config color_scheme lilac` then
 `spicetify apply`) or in-app: avatar menu > **Coquette**.
@@ -54,7 +54,7 @@ Switch from the terminal (`spicetify config color_scheme lilac` then
 - Default Spotify fonts: delete the `@import` line and the Typography block in `user.css`.
 
 ## Known issues
-Light themes are harder than dark ones: Spotify hard-codes some white/black text.
+All schemes are light, which is harder than dark: Spotify hard-codes some white/black text.
 If a spot is unreadable, open an issue with a screenshot or the element's HTML
 (`Ctrl+Shift+I` > inspect). Spotify also renames CSS classes often.
 

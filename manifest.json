@@ -1,6 +1,6 @@
 {
     "name":  "Coquette Pink",
-    "description":  "Soft pink bows, ribbons and hearts. 5 color schemes (4 light, 1 dark), in-app scheme switcher, optional decorations and heart cursor.",
+    "description":  "Soft pink bows, ribbons and hearts. 5 light color schemes (blush, cherry, baby blue, lilac and sage), in-app scheme switcher, optional decorations and heart cursor.",
     "preview":  "preview.png",
     "readme":  "README.md",
     "usercss":  "user.css",
@@ -16,10 +16,10 @@
                 ],
     "tags":  [
                  "light",
-                 "dark",
                  "pink",
                  "pastel",
                  "cute",
-                 "coquette"
+                 "coquette",
+                 "green"
              ]
 }

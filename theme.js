@@ -102,28 +102,28 @@
       "misc": "DCC9EE"
     }
   },
-  "midnight": {
-    "label": "Midnight Rose",
+  "sage": {
+    "label": "Sage Garden",
     "colors": {
-      "text": "FFE9EF",
-      "subtext": "C99AAB",
-      "main": "140A0F",
-      "main-elevated": "1D0F15",
-      "highlight": "2A141D",
-      "highlight-elevated": "361A25",
-      "sidebar": "0E0508",
-      "player": "0E0508",
-      "card": "1B0D13",
-      "shadow": "000000",
-      "selected-row": "FFC9D8",
-      "button": "F28AAB",
-      "button-active": "FFA8C2",
-      "button-disabled": "4A2A36",
-      "tab-active": "361A25",
-      "notification": "F28AAB",
-      "notification-error": "FF5A6E",
-      "equalizer": "F28AAB",
-      "misc": "3A1E29"
+      "text": "2E3B2C",
+      "subtext": "55694F",
+      "main": "F5F9F2",
+      "main-elevated": "EAF2E5",
+      "highlight": "DFEBD8",
+      "highlight-elevated": "D2E3C9",
+      "sidebar": "ECF3E7",
+      "player": "E4EEDE",
+      "card": "FBFDF9",
+      "shadow": "C5D6BC",
+      "selected-row": "3F6A44",
+      "button": "5E8C61",
+      "button-active": "7BA67E",
+      "button-disabled": "CBDCC4",
+      "tab-active": "D2E3C9",
+      "notification": "5E8C61",
+      "notification-error": "B3263E",
+      "equalizer": "5E8C61",
+      "misc": "CBDCC1"
     }
   }
 };
@@ -247,24 +247,43 @@
     });
   }
 
-  /* Sticky filter bar (chips) inside the main view: tag the first ancestor that has a fill. */
+  /* Sticky filter bar (chips) inside the main view. Spotify paints it with a dark
+     overlay (often a separate layer or a pseudo-element), so we look at everything
+     stacked at the bar's position and tag each painted layer. */
   const hasFill = (bg) => {
     if (!bg || bg === "transparent") return false;
     const m = bg.match(/\/\s*([\d.]+)\s*\)/) || bg.match(/rgba\([^)]*,\s*([\d.]+)\)/);
     return m ? parseFloat(m[1]) > 0.05 : true;
   };
+  const MAIN = 'main, [role="main"], #main-view, .Root__main-view, .main-view-container';
+  const inMain = (el) => !!el.closest(MAIN);
+  const isPainted = (el) => {
+    const cs = getComputedStyle(el);
+    if (hasFill(cs.backgroundColor) || (cs.backgroundImage && cs.backgroundImage !== "none")) return true;
+    for (const p of ["::before", "::after"]) {
+      const ps = getComputedStyle(el, p);
+      const hasContent = ps.content && ps.content !== "none" && ps.content !== "normal";
+      if (hasContent && (hasFill(ps.backgroundColor) || (ps.backgroundImage && ps.backgroundImage !== "none"))) return true;
+    }
+    return false;
+  };
   function tagStickyBars() {
-    document.querySelectorAll('[data-encore-id="chip"]').forEach((chip) => {
-      if (!chip.closest('main, [role="main"], #main-view, .Root__main-view, .main-view-container')) return;
-      let el = chip.parentElement;
-      for (let i = 0; i < 6 && el && el !== document.body; i++) {
-        if (el.hasAttribute("data-cq-sticky")) return;
-        if (el.getBoundingClientRect().height < 160 && hasFill(getComputedStyle(el).backgroundColor)) {
-          el.setAttribute("data-cq-sticky", "");
-          return;
-        }
-        el = el.parentElement;
+    const chips = Array.from(document.querySelectorAll('[data-encore-id="chip"]')).filter(inMain);
+    if (!chips.length) return;
+    const candidates = new Set();
+    [chips[0], chips[chips.length - 1]].forEach((chip) => {
+      for (let el = chip.parentElement, i = 0; el && el !== document.body && i < 6; el = el.parentElement, i++) candidates.add(el);
+      const r = chip.getBoundingClientRect();
+      if (document.elementsFromPoint && r.width) {
+        const y = r.top + r.height / 2;
+        [r.left - 14, r.right + 40].forEach((x) => document.elementsFromPoint(x, y).forEach((el) => candidates.add(el)));
       }
+    });
+    candidates.forEach((el) => {
+      if (el.hasAttribute("data-cq-sticky") || !inMain(el) || el.closest('[data-encore-id="chip"]')) return;
+      const r = el.getBoundingClientRect();
+      if (r.height >= 260 || r.width <= 300) return; // never tag page-sized containers or small pieces
+      if (isPainted(el)) el.setAttribute("data-cq-sticky", "");
     });
   }
 
